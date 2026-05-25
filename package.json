@@ -1,0 +1,20 @@
+{
+  "name": "@cleanlayer/tabvault",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Save and restore tab groups. Privacy-first, no cloud, no account.",
+  "scripts": {
+    "build": "vite build && npx @tailwindcss/cli -i src/styles.css -o dist/styles.css --content \"src/**/*.{html,ts}\"",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "zip": "cd dist && zip -r ../tabvault.zip ."
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "@types/chrome": "^0.0.287",
+    "tailwindcss": "^4.1.5",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.0"
+  }
+}

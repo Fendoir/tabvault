@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabVault</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="min-h-screen bg-[#0F1117] text-white font-[system-ui,-apple-system,sans-serif]">
+  <div class="max-w-md mx-auto px-6 py-14">
+
+    <!-- Header -->
+    <div class="mb-12">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center">
+          <img src="./icons/icon-32.png" alt="" class="w-6 h-6">
+        </div>
+        <h1 class="text-xl font-semibold">TabVault</h1>
+      </div>
+      <p class="text-sm text-white/40 mt-3">Save and restore your tab groups.</p>
+    </div>
+
+    <!-- Onboarding -->
+    <div id="onboarding" class="hidden mb-10 bg-emerald-400/10 border border-emerald-400/20 rounded-2xl p-6">
+      <h2 class="text-sm font-semibold mb-2">Welcome to TabVault</h2>
+      <p class="text-sm text-white/50 mb-5">
+        TabVault saves your tab groups locally on your device. No cloud, no account.
+        Click the extension icon and hit "Save all" to save your current tab groups.
+      </p>
+      <button type="button" id="btn-finish-onboarding"
+              class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 rounded-xl text-sm font-medium transition-colors">
+        Get started
+      </button>
+    </div>
+
+    <div class="space-y-6">
+
+      <!-- Auto-save -->
+      <section>
+        <h2 class="text-[11px] font-medium uppercase tracking-widest text-white/30 mb-4 px-1">Auto-save</h2>
+        <div class="bg-white/[0.03] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.04]">
+          <label class="flex items-center justify-between px-4 py-3.5 cursor-pointer">
+            <span class="text-[13px] text-white/80">Enable auto-save</span>
+            <input type="checkbox" id="opt-auto-save" class="w-4 h-4 accent-emerald-400 rounded">
+          </label>
+          <div class="flex items-center justify-between px-4 py-3.5">
+            <span class="text-[13px] text-white/80">Interval</span>
+            <select id="opt-auto-save-interval"
+                    class="bg-white/[0.06] border border-white/[0.08] rounded-lg px-3 py-1 text-[13px] text-white/70 focus:outline-none focus:border-emerald-400/50">
+              <option value="5">5 min</option>
+              <option value="10">10 min</option>
+              <option value="15">15 min</option>
+              <option value="30">30 min</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Behavior -->
+      <section>
+        <h2 class="text-[11px] font-medium uppercase tracking-widest text-white/30 mb-4 px-1">Behavior</h2>
+        <div class="bg-white/[0.03] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.04]">
+          <label class="flex items-center justify-between px-4 py-3.5 cursor-pointer">
+            <span class="text-[13px] text-white/80">Badge counter</span>
+            <input type="checkbox" id="opt-badge" class="w-4 h-4 accent-emerald-400 rounded">
+          </label>
+          <label class="flex items-center justify-between px-4 py-3.5 cursor-pointer">
+            <span class="text-[13px] text-white/80">Duplicate detection</span>
+            <input type="checkbox" id="opt-duplicate" class="w-4 h-4 accent-emerald-400 rounded">
+          </label>
+          <label class="flex items-center justify-between px-4 py-3.5 cursor-pointer">
+            <span class="text-[13px] text-white/80">Close original tabs on restore</span>
+            <input type="checkbox" id="opt-close-restore" class="w-4 h-4 accent-emerald-400 rounded">
+          </label>
+        </div>
+      </section>
+
+      <!-- Data -->
+      <section>
+        <h2 class="text-[11px] font-medium uppercase tracking-widest text-white/30 mb-4 px-1">Data</h2>
+        <div class="flex gap-2 mb-3">
+          <button type="button" id="btn-export"
+                  class="px-4 py-2.5 bg-white/[0.04] border border-white/[0.06] hover:border-white/10 rounded-xl text-sm text-white/50 transition-colors">
+            Export
+          </button>
+          <button type="button" id="btn-import"
+                  class="px-4 py-2.5 bg-white/[0.04] border border-white/[0.06] hover:border-white/10 rounded-xl text-sm text-white/50 transition-colors">
+            Import
+          </button>
+          <input type="file" id="file-import" accept=".json" class="hidden">
+        </div>
+        <button type="button" id="btn-clear-all"
+                class="w-full py-2.5 bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 rounded-xl text-sm font-medium transition-all">
+          Clear all saved groups
+        </button>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <p class="text-[10px] text-white/15 text-center mt-12">Local only · No cloud · No tracking</p>
+  </div>
+
+  <script src="./options.js" type="module"></script>
+</body>
+</html>
